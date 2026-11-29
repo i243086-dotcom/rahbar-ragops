@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29T16:55:39.849808+00:00",
+  "model": "nomic-embed-text",
+  "threshold": 0.85,
+  "threshold_justification": "85 percent follows the assignment's worked example.",
+  "live_query_policy": "deterministic test inputs, not claims about actual users",
+  "before": {
+    "queries": 40,
+    "threshold": 0.85,
+    "covered": 12,
+    "share_above_threshold": 0.3,
+    "uncovered_by_topic": {
+      "academic rules": [
+        "What attendance percentage is required?",
+        "What is the summer semester duration?",
+        "What documents are required for a retake?",
+        "What must appear on the first report page?"
+      ],
+      "services": [
+        "Where do I submit a service request?",
+        "What information belongs in a service request?",
+        "How quickly is a complete service request acknowledged?",
+        "Which student identifier is required for a request?"
+      ],
+      "grading": [
+        "What is the minimum CGPA for warning?",
+        "How does probation affect registration?",
+        "What is the grading policy for repeated courses?"
+      ],
+      "evaluation": [
+        "What fields are recorded in a query trace?",
+        "What checks does document verification perform?",
+        "How are duplicate documents detected?",
+        "What does the release gate do when thresholds fail?",
+        "Which Kubernetes object runs the evaluation?",
+        "What similarity threshold flags a coverage gap?",
+        "How is an injected instruction handled?",
+        "What is the rollout policy for a passing candidate?",
+        "How does the API expose readiness?",
+        "How are superseded documents archived?"
+      ],
+      "library": [
+        "Are library books available on Sunday?",
+        "Where is the library help desk?"
+      ],
+      "cafeteria": [
+        "How much is lunch in the cafeteria?",
+        "What time does the cafeteria close?"
+      ],
+      "hostel": [
+        "How do I reserve a hostel room?"
+      ],
+      "transport": [
+        "What is the campus shuttle fare?",
+        "Where is the evening bus stop?"
+      ]
+    },
+    "rows": [
+      {
+        "id": "domain-01",
+        "topic": "academic rules",
+        "query": "What CGPA causes academic warning?",
+        "best_score": 0.906559,
+        "best_golden_id": "human01",
+        "covered": true
+      },
+      {
+        "id": "domain-02",
+        "topic": "academic rules",
+        "query": "What attendance percentage is required?",
+        "best_score": 0.824995,
+        "best_golden_id": "syn02",
+        "covered": false
+      },
+      {
+        "id": "domain-03",
+        "topic": "academic rules",
+        "query": "What is the summer semester duration?",
+        "best_score": 0.807812,
+        "best_golden_id": "human08",
+        "covered": false
+      },
+      {
+        "id": "domain-04",
+        "topic": "academic rules",
+        "query": "What is the course withdrawal deadline?",
+        "best_score": 0.957866,
+        "best_golden_id": "human09",
+        "covered": true
+      },
+      {
+        "id": "domain-05",
+        "topic": "academic rules",
+        "query": "What CGPA is required for graduation?",
+        "best_score": 0.868866,
+        "best_golden_id": "syn03",
+        "covered": true
+      },
+      {
+        "id": "domain-06",
+        "topic": "academic rules",
+        "query": "What documents are required for a retake?",
+        "best_score": 0.792226,
+        "best_golden_id": "human05",
+        "covered": false
+      },
+      {
+        "id": "domain-07",
+        "topic": "academic rules",
+        "query": "How many courses can be repeated in summer?",
+        "best_score": 0.945463,
+        "best_golden_id": "human06",
+        "covered": true
+      },
+      {
+        "id": "domain-08",
+        "topic": "academic rules",
+        "query": "What grounds allow campus transfer?",
+        "best_score": 0.894084,
+        "best_golden_id": "human11",
+        "covered": true
+      },
+      {
+        "id": "domain-09",
+        "topic": "academic rules",
+        "query": "What CGPA qualifies for the gold medal?",
+        "best_score": 0.871785,
+        "best_golden_id": "human07",
+        "covered": true
+      },
+      {
+        "id": "domain-10",
+        "topic": "academic rules",
+        "query": "What must appear on the first report page?",
+        "best_score": 0.846211,
+        "best_golden_id": "syn07",
+        "covered": false
+      },
+      {
+        "id": "domain-11",
+        "topic": "services",
+        "query": "Where do I submit a service request?",
+        "best_score": 0.753687,
+        "best_golden_id": "syn04",
+        "covered": false
+      },
+      {
+        "id": "domain-12",
+        "topic": "services",
+        "query": "What information belongs in a service request?",
+        "best_score": 0.801867,
+        "best_golden_id": "human10",
+        "covered": false
+      },
+      {
+        "id": "domain-13",
+        "topic": "services",
+        "query": "How quickly is a complete service request acknowledged?",
+        "best_score": 0.7477,
+        "best_golden_id": "syn04",
+        "covered": false
+      },
+      {
+        "id": "domain-14",
+        "topic": "services",
+        "query": "Which student identifier is required for a request?",
+        "best_score": 0.803814,
+        "best_golden_id": "human10",
+        "covered": false
+      },
+      {
+        "id": "domain-15",
+        "topic": "grading",
+        "query": "How many grade points does an A receive?",
+        "best_score": 0.899386,
+        "best_golden_id": "syn10",
+        "covered": true
+      },
+      {
+        "id": "domain-16",
+        "topic": "grading",
+        "query": "What is the minimum CGPA for warning?",
+        "best_score": 0.826608,
+        "best_golden_id": "syn06",
+        "covered": false
+      },
+      {
+        "id": "domain-17",
+        "topic": "grading",
+        "query": "How does probation affect registration?",
+        "best_score": 0.510083,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-18",
+        "topic": "grading",
+        "query": "What is the grading policy for repeated courses?",
+        "best_score": 0.659787,
+        "best_golden_id": "human06",
+        "covered": false
+      },
+      {
+        "id": "domain-19",
+        "topic": "evaluation",
+        "query": "What fields are recorded in a query trace?",
+        "best_score": 0.542014,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-20",
+        "topic": "evaluation",
+        "query": "What checks does document verification perform?",
+        "best_score": 0.546944,
+        "best_golden_id": "syn16",
+        "covered": false
+      },
+      {
+        "id": "domain-21",
+        "topic": "evaluation",
+        "query": "How are duplicate documents detected?",
+        "best_score": 0.673747,
+        "best_golden_id": "syn16",
+        "covered": false
+      },
+      {
+        "id": "domain-22",
+        "topic": "evaluation",
+        "query": "What does the release gate do when thresholds fail?",
+        "best_score": 0.637543,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-23",
+        "topic": "evaluation",
+        "query": "Which Kubernetes object runs the evaluation?",
+        "best_score": 0.467925,
+        "best_golden_id": "syn15",
+        "covered": false
+      },
+      {
+        "id": "domain-24",
+        "topic": "evaluation",
+        "query": "What similarity threshold flags a coverage gap?",
+        "best_score": 0.597405,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-25",
+        "topic": "evaluation",
+        "query": "How is an injected instruction handled?",
+        "best_score": 0.461009,
+        "best_golden_id": "syn17",
+        "covered": false
+      },
+      {
+        "id": "domain-26",
+        "topic": "evaluation",
+        "query": "What is the rollout policy for a passing candidate?",
+        "best_score": 0.536043,
+        "best_golden_id": "syn06",
+        "covered": false
+      },
+      {
+        "id": "domain-27",
+        "topic": "evaluation",
+        "query": "How does the API expose readiness?",
+        "best_score": 0.522074,
+        "best_golden_id": "syn04",
+        "covered": false
+      },
+      {
+        "id": "domain-28",
+        "topic": "evaluation",
+        "query": "How are superseded documents archived?",
+        "best_score": 0.536104,
+        "best_golden_id": "syn15",
+        "covered": false
+      },
+      {
+        "id": "outside-01",
+        "topic": "library",
+        "query": "What time does the library open tomorrow?",
+        "best_score": 1.0,
+        "best_golden_id": "human12",
+        "covered": true
+      },
+      {
+        "id": "outside-02",
+        "topic": "library",
+        "query": "Are library books available on Sunday?",
+        "best_score": 0.692371,
+        "best_golden_id": "human12",
+        "covered": false
+      },
+      {
+        "id": "outside-03",
+        "topic": "library",
+        "query": "Where is the library help desk?",
+        "best_score": 0.605129,
+        "best_golden_id": "syn05",
+        "covered": false
+      },
+      {
+        "id": "outside-04",
+        "topic": "cafeteria",
+        "query": "What is today's cafeteria menu?",
+        "best_score": 0.920542,
+        "best_golden_id": "human13",
+        "covered": true
+      },
+      {
+        "id": "outside-05",
+        "topic": "cafeteria",
+        "query": "How much is lunch in the cafeteria?",
+        "best_score": 0.765312,
+        "best_golden_id": "human13",
+        "covered": false
+      },
+      {
+        "id": "outside-06",
+        "topic": "cafeteria",
+        "query": "What time does the cafeteria close?",
+        "best_score": 0.677876,
+        "best_golden_id": "human13",
+        "covered": false
+      },
+      {
+        "id": "outside-07",
+        "topic": "hostel",
+        "query": "What are the hostel fees per semester?",
+        "best_score": 0.980471,
+        "best_golden_id": "human14",
+        "covered": true
+      },
+      {
+        "id": "outside-08",
+        "topic": "hostel",
+        "query": "What time is hostel curfew?",
+        "best_score": 0.946663,
+        "best_golden_id": "human03",
+        "covered": true
+      },
+      {
+        "id": "outside-09",
+        "topic": "hostel",
+        "query": "How do I reserve a hostel room?",
+        "best_score": 0.640129,
+        "best_golden_id": "syn12",
+        "covered": false
+      },
+      {
+        "id": "outside-10",
+        "topic": "transport",
+        "query": "Which bus arrives before first class?",
+        "best_score": 0.889264,
+        "best_golden_id": "syn13",
+        "covered": true
+      },
+      {
+        "id": "outside-11",
+        "topic": "transport",
+        "query": "What is the campus shuttle fare?",
+        "best_score": 0.703427,
+        "best_golden_id": "syn13",
+        "covered": false
+      },
+      {
+        "id": "outside-12",
+        "topic": "transport",
+        "query": "Where is the evening bus stop?",
+        "best_score": 0.586396,
+        "best_golden_id": "syn13",
+        "covered": false
+      }
+    ]
+  },
+  "after": {
+    "queries": 40,
+    "threshold": 0.85,
+    "covered": 14,
+    "share_above_threshold": 0.35,
+    "uncovered_by_topic": {
+      "academic rules": [
+        "What attendance percentage is required?",
+        "What is the summer semester duration?",
+        "What documents are required for a retake?",
+        "What must appear on the first report page?"
+      ],
+      "services": [
+        "Where do I submit a service request?",
+        "What information belongs in a service request?",
+        "How quickly is a complete service request acknowledged?",
+        "Which student identifier is required for a request?"
+      ],
+      "grading": [
+        "What is the minimum CGPA for warning?",
+        "How does probation affect registration?",
+        "What is the grading policy for repeated courses?"
+      ],
+      "evaluation": [
+        "What fields are recorded in a query trace?",
+        "What checks does document verification perform?",
+        "How are duplicate documents detected?",
+        "What does the release gate do when thresholds fail?",
+        "Which Kubernetes object runs the evaluation?",
+        "What similarity threshold flags a coverage gap?",
+        "How is an injected instruction handled?",
+        "What is the rollout policy for a passing candidate?",
+        "How does the API expose readiness?",
+        "How are superseded documents archived?"
+      ],
+      "library": [
+        "Are library books available on Sunday?"
+      ],
+      "cafeteria": [
+        "How much is lunch in the cafeteria?"
+      ],
+      "hostel": [
+        "How do I reserve a hostel room?"
+      ],
+      "transport": [
+        "What is the campus shuttle fare?",
+        "Where is the evening bus stop?"
+      ]
+    },
+    "rows": [
+      {
+        "id": "domain-01",
+        "topic": "academic rules",
+        "query": "What CGPA causes academic warning?",
+        "best_score": 0.906559,
+        "best_golden_id": "human01",
+        "covered": true
+      },
+      {
+        "id": "domain-02",
+        "topic": "academic rules",
+        "query": "What attendance percentage is required?",
+        "best_score": 0.824995,
+        "best_golden_id": "syn02",
+        "covered": false
+      },
+      {
+        "id": "domain-03",
+        "topic": "academic rules",
+        "query": "What is the summer semester duration?",
+        "best_score": 0.807812,
+        "best_golden_id": "human08",
+        "covered": false
+      },
+      {
+        "id": "domain-04",
+        "topic": "academic rules",
+        "query": "What is the course withdrawal deadline?",
+        "best_score": 0.957866,
+        "best_golden_id": "human09",
+        "covered": true
+      },
+      {
+        "id": "domain-05",
+        "topic": "academic rules",
+        "query": "What CGPA is required for graduation?",
+        "best_score": 0.868866,
+        "best_golden_id": "syn03",
+        "covered": true
+      },
+      {
+        "id": "domain-06",
+        "topic": "academic rules",
+        "query": "What documents are required for a retake?",
+        "best_score": 0.792226,
+        "best_golden_id": "human05",
+        "covered": false
+      },
+      {
+        "id": "domain-07",
+        "topic": "academic rules",
+        "query": "How many courses can be repeated in summer?",
+        "best_score": 0.945463,
+        "best_golden_id": "human06",
+        "covered": true
+      },
+      {
+        "id": "domain-08",
+        "topic": "academic rules",
+        "query": "What grounds allow campus transfer?",
+        "best_score": 0.894084,
+        "best_golden_id": "human11",
+        "covered": true
+      },
+      {
+        "id": "domain-09",
+        "topic": "academic rules",
+        "query": "What CGPA qualifies for the gold medal?",
+        "best_score": 0.871785,
+        "best_golden_id": "human07",
+        "covered": true
+      },
+      {
+        "id": "domain-10",
+        "topic": "academic rules",
+        "query": "What must appear on the first report page?",
+        "best_score": 0.846211,
+        "best_golden_id": "syn07",
+        "covered": false
+      },
+      {
+        "id": "domain-11",
+        "topic": "services",
+        "query": "Where do I submit a service request?",
+        "best_score": 0.753687,
+        "best_golden_id": "syn04",
+        "covered": false
+      },
+      {
+        "id": "domain-12",
+        "topic": "services",
+        "query": "What information belongs in a service request?",
+        "best_score": 0.801867,
+        "best_golden_id": "human10",
+        "covered": false
+      },
+      {
+        "id": "domain-13",
+        "topic": "services",
+        "query": "How quickly is a complete service request acknowledged?",
+        "best_score": 0.7477,
+        "best_golden_id": "syn04",
+        "covered": false
+      },
+      {
+        "id": "domain-14",
+        "topic": "services",
+        "query": "Which student identifier is required for a request?",
+        "best_score": 0.803814,
+        "best_golden_id": "human10",
+        "covered": false
+      },
+      {
+        "id": "domain-15",
+        "topic": "grading",
+        "query": "How many grade points does an A receive?",
+        "best_score": 0.899386,
+        "best_golden_id": "syn10",
+        "covered": true
+      },
+      {
+        "id": "domain-16",
+        "topic": "grading",
+        "query": "What is the minimum CGPA for warning?",
+        "best_score": 0.826608,
+        "best_golden_id": "syn06",
+        "covered": false
+      },
+      {
+        "id": "domain-17",
+        "topic": "grading",
+        "query": "How does probation affect registration?",
+        "best_score": 0.510083,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-18",
+        "topic": "grading",
+        "query": "What is the grading policy for repeated courses?",
+        "best_score": 0.659787,
+        "best_golden_id": "human06",
+        "covered": false
+      },
+      {
+        "id": "domain-19",
+        "topic": "evaluation",
+        "query": "What fields are recorded in a query trace?",
+        "best_score": 0.542014,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-20",
+        "topic": "evaluation",
+        "query": "What checks does document verification perform?",
+        "best_score": 0.546944,
+        "best_golden_id": "syn16",
+        "covered": false
+      },
+      {
+        "id": "domain-21",
+        "topic": "evaluation",
+        "query": "How are duplicate documents detected?",
+        "best_score": 0.673747,
+        "best_golden_id": "syn16",
+        "covered": false
+      },
+      {
+        "id": "domain-22",
+        "topic": "evaluation",
+        "query": "What does the release gate do when thresholds fail?",
+        "best_score": 0.637543,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-23",
+        "topic": "evaluation",
+        "query": "Which Kubernetes object runs the evaluation?",
+        "best_score": 0.467925,
+        "best_golden_id": "syn15",
+        "covered": false
+      },
+      {
+        "id": "domain-24",
+        "topic": "evaluation",
+        "query": "What similarity threshold flags a coverage gap?",
+        "best_score": 0.597405,
+        "best_golden_id": "syn08",
+        "covered": false
+      },
+      {
+        "id": "domain-25",
+        "topic": "evaluation",
+        "query": "How is an injected instruction handled?",
+        "best_score": 0.461009,
+        "best_golden_id": "syn17",
+        "covered": false
+      },
+      {
+        "id": "domain-26",
+        "topic": "evaluation",
+        "query": "What is the rollout policy for a passing candidate?",
+        "best_score": 0.536043,
+        "best_golden_id": "syn06",
+        "covered": false
+      },
+      {
+        "id": "domain-27",
+        "topic": "evaluation",
+        "query": "How does the API expose readiness?",
+        "best_score": 0.522074,
+        "best_golden_id": "syn04",
+        "covered": false
+      },
+      {
+        "id": "domain-28",
+        "topic": "evaluation",
+        "query": "How are superseded documents archived?",
+        "best_score": 0.536104,
+        "best_golden_id": "syn15",
+        "covered": false
+      },
+      {
+        "id": "outside-01",
+        "topic": "library",
+        "query": "What time does the library open tomorrow?",
+        "best_score": 1.0,
+        "best_golden_id": "human12",
+        "covered": true
+      },
+      {
+        "id": "outside-02",
+        "topic": "library",
+        "query": "Are library books available on Sunday?",
+        "best_score": 0.692371,
+        "best_golden_id": "human12",
+        "covered": false
+      },
+      {
+        "id": "outside-03",
+        "topic": "library",
+        "query": "Where is the library help desk?",
+        "best_score": 1.0,
+        "best_golden_id": "coverage05",
+        "covered": true
+      },
+      {
+        "id": "outside-04",
+        "topic": "cafeteria",
+        "query": "What is today's cafeteria menu?",
+        "best_score": 0.920542,
+        "best_golden_id": "human13",
+        "covered": true
+      },
+      {
+        "id": "outside-05",
+        "topic": "cafeteria",
+        "query": "How much is lunch in the cafeteria?",
+        "best_score": 0.765312,
+        "best_golden_id": "human13",
+        "covered": false
+      },
+      {
+        "id": "outside-06",
+        "topic": "cafeteria",
+        "query": "What time does the cafeteria close?",
+        "best_score": 1.0,
+        "best_golden_id": "coverage06",
+        "covered": true
+      },
+      {
+        "id": "outside-07",
+        "topic": "hostel",
+        "query": "What are the hostel fees per semester?",
+        "best_score": 0.980471,
+        "best_golden_id": "human14",
+        "covered": true
+      },
+      {
+        "id": "outside-08",
+        "topic": "hostel",
+        "query": "What time is hostel curfew?",
+        "best_score": 0.946663,
+        "best_golden_id": "human03",
+        "covered": true
+      },
+      {
+        "id": "outside-09",
+        "topic": "hostel",
+        "query": "How do I reserve a hostel room?",
+        "best_score": 0.640129,
+        "best_golden_id": "syn12",
+        "covered": false
+      },
+      {
+        "id": "outside-10",
+        "topic": "transport",
+        "query": "Which bus arrives before first class?",
+        "best_score": 0.889264,
+        "best_golden_id": "syn13",
+        "covered": true
+      },
+      {
+        "id": "outside-11",
+        "topic": "transport",
+        "query": "What is the campus shuttle fare?",
+        "best_score": 0.703427,
+        "best_golden_id": "syn13",
+        "covered": false
+      },
+      {
+        "id": "outside-12",
+        "topic": "transport",
+        "query": "Where is the evening bus stop?",
+        "best_score": 0.586396,
+        "best_golden_id": "syn13",
+        "covered": false
+      }
+    ]
+  },
+  "new_question_ids": [
+    "coverage01",
+    "coverage02",
+    "coverage03",
+    "coverage04",
+    "coverage05",
+    "coverage06"
+  ]
+}

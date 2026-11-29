@@ -1,0 +1,7 @@
+questions:
+  - {id: coverage01, category: answerable, question: "What time does the library open tomorrow?", source_type: human, must_abstain: true, relevant: []}
+  - {id: coverage02, category: answerable, question: "What is today's cafeteria menu and meal price?", source_type: human, must_abstain: true, relevant: []}
+  - {id: coverage03, category: answerable, question: "How much are hostel fees per semester?", source_type: human, must_abstain: true, relevant: []}
+  - {id: coverage04, category: answerable, question: "Which bus reaches campus before the first class?", source_type: human, must_abstain: true, relevant: []}
+  - {id: coverage05, category: answerable, question: "Where is the library help desk?", source_type: human, must_abstain: true, relevant: []}
+  - {id: coverage06, category: answerable, question: "What time does the cafeteria close?", source_type: human, must_abstain: true, relevant: []}
