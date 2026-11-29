@@ -32,7 +32,11 @@ Architecture: Kubernetes API Deployment reads a versioned Chroma collection; an 
 
 ## Page 4 — Part A
 
-Verification, Batch B, incremental update, orphan, archive, and restore results: pending Phase 2 result JSON.
+Batch B verification is captured in `eval/results/phase2_data_lifecycle.json`: 4 of 10 remaining
+documents passed and 6 failed. The checks caught two exact duplicates, one near duplicate, one
+truncated file, missing title metadata, and an older academic-rules version. The unchanged rerun
+embedded 0 chunks; a changed library document embedded/replaced 1; deletion removed 1 gardening
+chunk and left a 4-chunk collection. Archive restoration is an explicit, SHA-256-verified helper.
 
 ## Page 5 — Part B
 
@@ -44,7 +48,12 @@ Change experiment, gate, release decision, rollout/rollback, and resources: pend
 
 ## Page 7 — Parts D and E
 
-Trace metrics, guardrail evidence, root cause, data drift, and coverage: pending Phases 3, 7, and 8 result JSON.
+Trace records now include the query, retrieval identity and scores, rank order, exact context,
+full prompt/hash, model settings, citations, guardrail actions, cache outcome, and per-stage
+latency. Three Kubernetes samples replayed with matching hashes. An injected Batch B document was
+retrieved; its instruction-like sentence was removed from the stored prompt and logged. These are
+mechanics measurements only: the committed run uses the stub generator because live Ollama
+generation was stalled. Coverage/drift and real-model trace metrics remain pending later phases.
 
 ## Page 8 — Short answers and contributions
 
