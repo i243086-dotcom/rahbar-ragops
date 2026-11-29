@@ -41,14 +41,16 @@ ask() {
   ask
 } | tee "$evidence/reindex-without-redeploy.txt"
 
-original=$(k get configmap rahbar-config -o jsonpath='{.data.EMBED_MODEL}')
+original=$(k get deployment api -o jsonpath='{.spec.template.spec.containers[0].env[1].value}')
 restore_pin() {
-  k patch configmap rahbar-config --type merge -p "{\"data\":{\"EMBED_MODEL\":\"$original\"}}"
+  k patch deployment api --type=json \
+    -p "[{\"op\":\"replace\",\"path\":\"/spec/template/spec/containers/0/env/1/value\",\"value\":\"$original\"}]"
   k rollout restart deployment/api
 }
 trap restore_pin EXIT
 {
-  k patch configmap rahbar-config --type merge -p '{"data":{"EMBED_MODEL":"fixture-mismatch"}}'
+  k patch deployment api --type=json \
+    -p '[{"op":"replace","path":"/spec/template/spec/containers/0/env/1/value","value":"fixture-mismatch"}]'
   k rollout restart deployment/api
   match=
   for _ in $(seq 1 30); do
