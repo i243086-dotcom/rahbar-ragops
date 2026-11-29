@@ -52,14 +52,29 @@ def result_inventory() -> list[list[str]]:
 
 def build() -> None:
     styles = getSampleStyleSheet()
-    title = ParagraphStyle("PageTitle", parent=styles["Title"], fontSize=19, leading=23,
-                           alignment=TA_CENTER, spaceAfter=10 * mm)
-    body = ParagraphStyle("Body", parent=styles["BodyText"], fontSize=10.25, leading=14)
+    black = colors.black
+    title = ParagraphStyle("PageTitle", parent=styles["Title"], fontName="Helvetica-Bold",
+                           fontSize=16, leading=20, alignment=TA_CENTER, textColor=black,
+                           spaceAfter=7 * mm)
+    body = ParagraphStyle("Body", parent=styles["BodyText"], fontName="Helvetica",
+                          fontSize=9.5, leading=13, textColor=black, spaceAfter=3 * mm)
+    metadata = ParagraphStyle("Metadata", parent=body, fontSize=9, leading=12)
     table_cell = ParagraphStyle(
         "TableCell", parent=styles["BodyText"], fontSize=7, leading=9, splitLongWords=True
     )
+    def page_decor(canvas, doc):
+        canvas.saveState()
+        canvas.setFillColor(black)
+        canvas.setFont("Helvetica", 8)
+        canvas.drawString(16 * mm, 287 * mm, "24I-3064")
+        canvas.drawRightString(194 * mm, 287 * mm, str(doc.page))
+        canvas.setStrokeColor(black)
+        canvas.setLineWidth(0.35)
+        canvas.line(16 * mm, 283 * mm, 194 * mm, 283 * mm)
+        canvas.restoreState()
+
     doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm,
-                            topMargin=15 * mm, bottomMargin=15 * mm,
+                            topMargin=22 * mm, bottomMargin=16 * mm,
                             title="RAHBAR RAGOps Assignment 03")
     story = []
     inventory = result_inventory()
@@ -71,8 +86,12 @@ def build() -> None:
             Paragraph(f"Phase 0 report skeleton — planned body page {index} of 8.", body),
         ])
         if index == 1:
-            story.extend([Spacer(1, 8 * mm), Paragraph("Names and roll numbers: PENDING OWNER INPUT", body),
-                          Paragraph("Repository: github.com/i243086-dotcom/rahbar-ragops", body)])
+            story.extend([Spacer(1, 6 * mm),
+                          Paragraph("RAHBAR RAGOps - Assignment 03", title),
+                          Paragraph("Student Name: Muhammad Shaheer Shoaib", metadata),
+                          Paragraph("Roll Number: 24I-3064", metadata),
+                          Paragraph("Repository: github.com/i243086-dotcom/rahbar-ragops", metadata),
+                          Paragraph("Submission: RAG pipeline, evaluation, and Kubernetes operations", metadata)])
         if index == 3:
             wrapped_inventory = [
                 [Paragraph(html.escape(str(cell)), table_cell) for cell in row]
@@ -80,16 +99,17 @@ def build() -> None:
             ]
             table = Table(wrapped_inventory, colWidths=[62 * mm, 108 * mm])
             table.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#DCE6F1")),
-                ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.white),
+                ("GRID", (0, 0), (-1, -1), 0.4, black),
                 ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                 ("FONTSIZE", (0, 0), (-1, -1), 8),
+                ("TEXTCOLOR", (0, 0), (-1, -1), black),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ]))
             story.extend([Spacer(1, 8 * mm), table])
         if index < len(PAGES):
             story.append(PageBreak())
-    doc.build(story)
+    doc.build(story, onFirstPage=page_decor, onLaterPages=page_decor)
     print(f"built {OUT}")
 
 
