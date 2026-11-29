@@ -52,6 +52,36 @@ patches:
       - op: replace
         path: /data/CACHE_THRESHOLD
         value: "1.0"
+  - target:
+      kind: Job
+      name: indexer
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env/1/value
+        value: fixture-lexical-v1
+      - op: replace
+        path: /spec/template/spec/containers/0/env/2/value
+        value: fixture-lexical-v1
+  - target:
+      kind: Deployment
+      name: api
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/env/1/value
+        value: fixture-lexical-v1
+      - op: replace
+        path: /spec/template/spec/containers/0/env/2/value
+        value: fixture-lexical-v1
+  - target:
+      kind: CronJob
+      name: reindex
+    patch: |-
+      - op: replace
+        path: /spec/jobTemplate/spec/template/spec/containers/0/env/1/value
+        value: fixture-lexical-v1
+      - op: replace
+        path: /spec/jobTemplate/spec/template/spec/containers/0/env/2/value
+        value: fixture-lexical-v1
 EOF
 OLLAMA_HOST_IP="$ip" bash scripts/deploy.sh "$overlay" eval/fixtures "${prefix}rahbar-indexer:$tag"
 
