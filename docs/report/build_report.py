@@ -26,6 +26,7 @@ P3 = json.loads((RESULTS / "phase3_trace_observability.json").read_text())
 P1 = json.loads((RESULTS / "phase1_platform.json").read_text())
 BASE = json.loads((RESULTS / "phase5_baseline.json").read_text())
 CAND = json.loads((RESULTS / "phase5_candidate.json").read_text())
+P7 = json.loads((RESULTS / "phase7_coverage.json").read_text())
 
 TITLE = ParagraphStyle("title", fontName="Helvetica-Bold", fontSize=16, leading=19,
                        textColor=colors.black, spaceAfter=7 * mm)
@@ -111,13 +112,13 @@ def build_body():
         ["Update retrieval", "Chroma StatefulSet and versioned metadata", "Manifest and pinned embedding model"],
         ["Offline testing", "eval/phase4_eval.py; evaluation Job", "31-question result JSON; screenshot still needed"],
         ["Live testing", "api/app/trace.py; traces/phase3_samples.jsonl", "Trace and replay evidence"],
-        ["Check coverage", "No completed before/after coverage result found", "Part E evidence outstanding"],
+        ["Check coverage", "phase7_coverage.json: 40 live queries before and after", "Coverage rose from 0.30 to 0.35 at threshold 0.85; gate-exit capture still needed"],
     ], [27*mm, 75*mm, 72*mm]))
     add(heading("Table 2 quality mapping"))
     add(table([
         ["Quality", "Measurement", "Threshold / evidence"],
         ["Adaptability", "Baseline and candidate suite", "ConfigMap release gate; phase5 result JSON"],
-        ["Monitorability", "Trace metrics and query coverage", "Trace metrics present; coverage gate not evidenced"],
+        ["Monitorability", "Trace metrics and query coverage", "Trace metrics and phase7 before/after coverage result"],
         ["Observability", "Similarity, abstention, cache, latency, injection", "phase3_trace_observability.json"],
         ["Traceability", "Context, prompt hash and replay by trace id", "Three replayed sample traces"],
         ["Reliability", "Readiness, persistence, rollout and rollback", "phase1_platform.json; full rollback screenshot absent"],
@@ -197,7 +198,9 @@ def build_body():
     ], [90*mm, 84*mm]))
     text("Each trace stores query identity, retrieved chunk/document/version/score, filters, rank order, prompt or hash, model settings, response, citations, guardrail actions, per-stage latency, and cache outcome. The trace reconstruction screenshot is included. The injected Batch B note was retrieved; instruction-like content was filtered from the prompt and its action logged. These three mechanics traces used a temporary stub generator, so their generation latency is not representative of Ollama.")
     add(heading("Coverage and drift status"))
-    text("No committed before/after 40-query coverage result, six-question expansion, or coverage gate output was found. Part E1-E4 cannot be reported as measured completion. The existing Batch B ingest proves the data lifecycle, but the required comparison of Part B metrics before and after Batch B is not established in the available result JSON.")
+    before = P7["before"]["share_above_threshold"]
+    after = P7["after"]["share_above_threshold"]
+    text(f'Committed phase7 coverage measured 40 live queries before and after at threshold {P7["threshold"]}; coverage rose from {before:.2f} ({P7["before"]["covered"]}/40) to {after:.2f} ({P7["after"]["covered"]}/40). Six new questions were added and uncovered topics are listed in the result JSON. A separate non-zero coverage-gate capture is still needed, so that criterion is not claimed as demonstrated.')
     add(heading("Root-cause example"))
     text("The low real-corpus recall@5, despite a useful embedding cosine gap, localizes a quality issue to retrieval or labels rather than embedding determinism. A particular wrong-answer trace should be selected and explained from that trace alone before claiming D5 complete.")
 
@@ -207,7 +210,7 @@ def build_body():
     add(heading("Jobs and live operation"))
     text("A real-corpus indexer Job produced 584 chunks using nomic-embed-text. The Phase 4 evaluation ran in Kubernetes and wrote the timestamped result JSON. The API readiness check reported Chroma, a 584-chunk collection, the embedding pin and Redis as healthy. A question about academic warning returned 2.00 CGPA with citations. Hosted CI subsequently passed build, lint, tests, image scans, manifest validation and a Kubernetes e2e fixture after correcting model-pin mismatches.")
     add(heading("Resource and release evidence"))
-    text("The API has requests/limits and a rolling update; Chroma and Jobs also define resources in k8s/ manifests. The available phase1 JSON does not include measured CPU/memory values, so F5 sizing cannot be justified numerically here. The appendix includes saved resource inventory and ingestion screenshots. Evaluation logs, ConfigMap gate flip, controlled candidate rollout and undo trace screenshots are still needed.")
+    text("The API has requests/limits and a rolling update; Chroma and Jobs also define resources in k8s/ manifests. The available phase1 JSON does not include measured CPU/memory values, so F5 sizing cannot be justified numerically here. The appendix includes saved resource inventory, ingestion, evaluation, rollout and rollback screenshots. The available ConfigMap capture shows an attempted threshold edit; a successful gate-flip pair is not claimed.")
     add(heading("Reproducibility"))
     text("The repository README and k8s/README.md contain deployment commands. Kubernetes is mandatory for the demo. The disposable kind CI fixture uses a lexical embedding stub for fast integration checks; the real Minikube run used Ollama embeddings and the qwen2.5:0.5b generator.")
 
@@ -255,6 +258,15 @@ def build_appendix():
         ("F3", "Completed evaluation Job and first run", "F3_evaluation_job_1.png"),
         ("F3", "Completed evaluation Job and second/noisy run", "F3_evaluation_job_2.png"),
         ("C2", "Passing release-gate command", "C2_gate_pass.png"),
+        ("C1", "Failing release-gate command", "C1_gate_failed.png"),
+        ("F4", "ConfigMap threshold set to 1.10", "F4_configmap_threshold_110.png"),
+        ("F4", "ConfigMap threshold restored to 0.80", "F4_configmap_threshold_080.png"),
+        ("F5", "API resource requests and limits", "F5_api_resource_limits.png"),
+        ("F5", "Chroma resource requests and limits", "F5_chroma_resource_limits.png"),
+        ("E1/E2", "Coverage before and after six new questions", "E1_E2_coverage_before_after.png"),
+        ("F4", "ConfigMap threshold edit attempt", "F4_configmap_patch_failed.png"),
+        ("F5", "API rollout status", "F5_rollout_status.png"),
+        ("F6", "Rollback and prior-version trace", "F6_rollout_undo_trace.png"),
         ("G", "Merged final pull request with all CI checks passing", "G1_merged_ci_passed.png"),
     ]
     story = []
